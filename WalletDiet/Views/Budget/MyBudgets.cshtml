@@ -148,12 +148,24 @@
 
                                 <div class="budget-card-actions">
 
-                                    <a asp-controller="Budget"
-                                       asp-action="Edit"
-                                       asp-route-id="@budget.Id"
-                                       class="budget-edit-btn">
-                                        Edit Budget
-                                    </a>
+                                    @if (status == "completed")
+                                    {
+                                        <a asp-controller="Budget"
+                                           asp-action="Details"
+                                           asp-route-id="@budget.Id"
+                                           class="budget-edit-btn">
+                                            View Details
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Budget"
+                                           asp-action="Edit"
+                                           asp-route-id="@budget.Id"
+                                           class="budget-edit-btn">
+                                            Edit Budget
+                                        </a>
+                                    }
 
                                     @if (status == "upcoming")
                                     {
@@ -172,7 +184,6 @@
                                     }
 
                                 </div>
-
                             </article>
                         }
                     }

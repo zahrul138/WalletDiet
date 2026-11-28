@@ -24,6 +24,9 @@ namespace WalletDiet
 
             builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
+            builder.Services.AddSingleton<BudgetLifecycleProcessor>();
+            builder.Services.AddHostedService<BudgetLifecycleService>();
+
             builder.Services.AddTransient<EmailService>();
 
             builder.Services.AddAuthentication(

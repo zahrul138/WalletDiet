@@ -126,12 +126,38 @@ namespace WalletDiet.Controllers
 
             var budget = await _context.Budgets
                 .Where(b => b.UserId == userId)
+                .OrderByDescending(b => b.StartDate)
+                .ThenByDescending(b => b.TargetDate)
                 .ToListAsync();
 
             return View(budget);
         }
 
         [HttpGet]
+        [Authorize]
+        public async Task<IActionResult> Details(int id)
+        {
+            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!int.TryParse(userIdValue, out var userId))
+            {
+                return Unauthorized();
+            }
+
+            var budget = await _context.Budgets
+                .Include(b => b.BudgetSlip)
+                .ThenInclude(s => s.Categories)
+                .FirstOrDefaultAsync(b => b.Id == id && b.UserId == userId && b.Status == "Completed");
+
+            if (budget == null || budget.BudgetSlip == null)
+            {
+                return NotFound();
+            }
+
+            return View(budget.BudgetSlip);
+        }
+
+        [HttpGet]
+        [Authorize]
         public async Task<IActionResult> Edit(int id)
         {
             var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -164,6 +190,7 @@ namespace WalletDiet.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> Edit(int id, EditBudgetViewModel model)
         {
             if (!ModelState.IsValid)
@@ -251,6 +278,7 @@ namespace WalletDiet.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> Delete(int id)
         {
             var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);

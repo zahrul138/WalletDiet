@@ -1,11 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using WalletDiet.Data;
-using WalletDiet.ViewModels;
 using WalletDiet.Models;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
+using WalletDiet.Services;
+using WalletDiet.ViewModels;
 
 namespace WalletDiet.Controllers
 {
@@ -13,10 +14,12 @@ namespace WalletDiet.Controllers
     public class DashboardController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly BudgetLifecycleProcessor _lifecycleProcessor;
 
-        public DashboardController(AppDbContext context)
+        public DashboardController(AppDbContext context, BudgetLifecycleProcessor lifecycleProcessor)
         {
             _context = context;
+            _lifecycleProcessor = lifecycleProcessor;
         }
 
         [HttpGet]
@@ -28,10 +31,14 @@ namespace WalletDiet.Controllers
                 return Unauthorized();
             }
 
+            await _lifecycleProcessor.ProcessUserAsync(
+                userId,
+                HttpContext.RequestAborted);
+
             var budget = await _context.Budgets.FirstOrDefaultAsync(b => b.UserId == userId && b.Status == "Active");
             if (budget == null)
             {
-                return View();
+                return View(new DashboardViewModel());
             }
 
             var expenses = await _context.Expenses
@@ -110,6 +117,10 @@ namespace WalletDiet.Controllers
                 return Unauthorized();
             }
 
+            await _lifecycleProcessor.ProcessUserAsync(
+                userId,
+                HttpContext.RequestAborted);
+
             var expense = await _context.Expenses
                 .Include(e => e.Budget)
                 .FirstOrDefaultAsync(e =>
@@ -143,8 +154,11 @@ namespace WalletDiet.Controllers
                 return Unauthorized();
             }
 
-            var budget = await _context.Budgets.FirstOrDefaultAsync(b => b.UserId == userId && b.Status == "Active");
+            await _lifecycleProcessor.ProcessUserAsync(
+                userId,
+                HttpContext.RequestAborted);
 
+            var budget = await _context.Budgets.FirstOrDefaultAsync(b => b.UserId == userId && b.Status == "Active");
             if (budget == null)
             {
                 return NotFound();
@@ -231,6 +245,10 @@ namespace WalletDiet.Controllers
             {
                 return Unauthorized();
             }
+
+            await _lifecycleProcessor.ProcessUserAsync(
+                userId,
+                HttpContext.RequestAborted);
 
             var budget = await _context.Budgets.FirstOrDefaultAsync(b => b.UserId == userId && b.Status == "Active");
             if (budget == null) 

@@ -64,6 +64,9 @@ namespace WalletDiet.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -91,6 +94,68 @@ namespace WalletDiet.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Budgets");
+                });
+
+            modelBuilder.Entity("WalletDiet.Models.BudgetSlip", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BudgetId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("FinalBalance")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("InitialBalance")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalAdded")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalExpenses")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalRemoved")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BudgetId")
+                        .IsUnique();
+
+                    b.ToTable("BudgetSlips");
+                });
+
+            modelBuilder.Entity("WalletDiet.Models.BudgetSlipCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BudgetSlipId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BudgetSlipId");
+
+                    b.ToTable("BudgetSlipCategories");
                 });
 
             modelBuilder.Entity("WalletDiet.Models.Expense", b =>
@@ -210,6 +275,28 @@ namespace WalletDiet.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("WalletDiet.Models.BudgetSlip", b =>
+                {
+                    b.HasOne("WalletDiet.Models.Budget", "Budget")
+                        .WithOne("BudgetSlip")
+                        .HasForeignKey("WalletDiet.Models.BudgetSlip", "BudgetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Budget");
+                });
+
+            modelBuilder.Entity("WalletDiet.Models.BudgetSlipCategory", b =>
+                {
+                    b.HasOne("WalletDiet.Models.BudgetSlip", "BudgetSlip")
+                        .WithMany("Categories")
+                        .HasForeignKey("BudgetSlipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BudgetSlip");
+                });
+
             modelBuilder.Entity("WalletDiet.Models.Expense", b =>
                 {
                     b.HasOne("WalletDiet.Models.Budget", "Budget")
@@ -236,7 +323,14 @@ namespace WalletDiet.Migrations
                 {
                     b.Navigation("BalanceTransactions");
 
+                    b.Navigation("BudgetSlip");
+
                     b.Navigation("Expenses");
+                });
+
+            modelBuilder.Entity("WalletDiet.Models.BudgetSlip", b =>
+                {
+                    b.Navigation("Categories");
                 });
 
             modelBuilder.Entity("WalletDiet.Models.User", b =>

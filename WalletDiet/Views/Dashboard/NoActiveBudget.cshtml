@@ -1,0 +1,39 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>No Active Budget - WalletDiet</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/auth.css" />
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+</head>
+<body>
+    <div data-scene="dark" data-bs-theme="dark">
+        <main class="dashboard-wrap">
+            <div class="dashboard-container text-center">
+                <h2>Wallet<span>Diet</span></h2>
+
+                <h3>No Active Budget</h3>
+
+                <p>
+                    You don't have an active budget yet.
+                    Create a budget to start managing your expenses.
+                </p>
+
+                <a asp-controller="Budget"
+                   asp-action="Create"
+                   class="expense-submit-button">
+                    Create Budget
+                </a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
