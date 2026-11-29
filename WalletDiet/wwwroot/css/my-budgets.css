@@ -765,3 +765,16 @@
         border-color: rgba(52, 211, 153, 0.55) !important;
         color: #a7f3d0 !important;
     }
+
+/* ==========================================
+   PWA SAFE AREA
+========================================== */
+
+html {
+    background: var(--scene-base);
+}
+
+[data-scene="dark"] {
+    min-height: 100vh;
+    min-height: 100dvh;
+}

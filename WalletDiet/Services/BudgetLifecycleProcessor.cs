@@ -51,7 +51,7 @@ namespace WalletDiet.Services
                         await ProcessUserBudgetsAsync(
                             userContext,
                             userId,
-                            DateTime.Today,
+                            GetIndonesiaDate(),
                             cancellationToken);
                     }
                     catch (OperationCanceledException)
@@ -99,7 +99,7 @@ namespace WalletDiet.Services
                 await ProcessUserBudgetsAsync(
                     context,
                     userId,
-                    DateTime.Today,
+                    GetIndonesiaDate(),
                     cancellationToken);
             }
             catch (OperationCanceledException)
@@ -236,6 +236,13 @@ namespace WalletDiet.Services
             }
 
             await context.SaveChangesAsync(cancellationToken);
+        }
+
+        private static DateTime GetIndonesiaDate()
+        {
+            return TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTime.UtcNow,
+                "SE Asia Standard Time").Date;
         }
 
         private async Task CompleteBudgetAsync(

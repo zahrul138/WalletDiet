@@ -452,3 +452,15 @@
     color: #ffb443;
 }
 
+/* ==========================================
+   PWA SAFE AREA
+========================================== */
+
+html {
+    background: var(--scene-base);
+}
+
+[data-scene="dark"] {
+    min-height: 100vh;
+    min-height: 100dvh;
+}

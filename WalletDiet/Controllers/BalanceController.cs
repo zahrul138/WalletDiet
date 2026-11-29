@@ -27,7 +27,7 @@ namespace WalletDiet.Controllers
             var budget = await _context.Budgets.FirstOrDefaultAsync(b => b.UserId == userId && b.Status == "Active");
             if (budget == null)
             {
-                return View();
+                return RedirectToAction("MyBudgets", "Budget");
             }
 
             var viewModel = new BalanceTransactionViewModel();
