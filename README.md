@@ -5,6 +5,14 @@
 
 WalletDiet is a personal finance management application designed to help users track their income, expenses, and manage their money more effectively.
 
+## 🌐 Live Demo
+
+Try WalletDiet here:
+
+[**Visit WalletDiet →**](https://walletdiet.runasp.net/)
+
+> Note: WalletDiet is a personal project. Please use dummy data when trying the application.
+
 ## ✨ Features
 
 - **Dashboard** – View your financial overview and current balance.
@@ -48,10 +56,19 @@ WalletDiet is a personal finance management application designed to help users t
 
 5. Run the application.
 
-## 📌 Project Status
+## 📬 Feedback & Support
 
-This project is currently under development. More features and improvements may be added in the future.
+Have you found a bug, encountered a problem, or have an idea for a new feature?
+
+Your feedback and suggestions are always welcome!
+
+- **Bug Reports & Feature Requests:** Please submit an issue through [GitHub Issues](https://github.com/zahrul138/WalletDiet/issues).
+- **General Inquiries:** Contact me via email at [zahrulromadhon8@gmail.com](mailto:zahrulromadhon8@gmail.com).
+
+Feel free to share your feedback and help make WalletDiet better!
+
+Thank you for your interest and support! ❤️
 
 ---
 
-**Developed with ❤️ using ASP.NET Core MVC.**
+**Developed with passion and learning using ASP.NET Core MVC.**
