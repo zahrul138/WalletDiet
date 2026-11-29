@@ -7,6 +7,7 @@ namespace WalletDiet.ViewModels
     {
         public decimal CurrentBalance { get; set; }
 
+        [Required(ErrorMessage = "Amount is required.")]
         [Range(typeof(decimal), "0.01", "999999999999.99",
            ErrorMessage = "Amount must be greater than zero.",
            ParseLimitsInInvariantCulture = true)]

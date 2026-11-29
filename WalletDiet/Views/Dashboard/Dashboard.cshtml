@@ -125,20 +125,32 @@
                                 </div>
                             </div>
 
-                            <div class="balance-icon">
-                                <svg viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="1.8"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round">
+                            <div class="balance-header-actions">
+                                <a asp-controller="Balance"
+                                   asp-action="Management"
+                                   class="balance-nav-button">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                                        <path d="M3 10h18" />
+                                        <path d="M7 15h3" />
+                                    </svg>
+                                    <span>Balance</span>
+                                </a>
 
-                                    <rect x="3" y="6" width="18" height="15" rx="2" />
-                                    <path d="M3 10h18" />
-                                    <path d="M16 15h2" />
-                                    <path d="M6 6V4a2 2 0 0 1 2-2h11" />
-
-                                </svg>
+                                <a asp-controller="Budget"
+                                   asp-action="MyBudgets"
+                                   class="balance-nav-button">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="17" rx="2" />
+                                        <path d="M16 2v4M8 2v4M3 10h18" />
+                                        <path d="m9 15 2 2 4-4" />
+                                    </svg>
+                                    <span>My Budget</span>
+                                </a>
                             </div>
 
                         </div>
@@ -236,6 +248,10 @@
                         <h2 class="daily-amount">
                             Rp @Model.DailyAllowance.ToString("N0", new System.Globalization.CultureInfo("id-ID"))
                         </h2>
+
+                        <div class="daily-period">
+                            <span>@DateTime.Today.ToString("MMM dd, yyyy")</span>
+                        </div>
 
                         <!-- Daily Spending -->
                         <div class="daily-usage">
@@ -502,7 +518,7 @@
                         }
                         else
                         {
-                            <p class="history-empty">
+                            <p class="empty-expenses-message">
                                 No expenses recorded yet.
                             </p>
                         }

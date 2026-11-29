@@ -229,6 +229,7 @@ namespace WalletDiet.Controllers
 
         /*-------------------------- Method Add Expense ------------------------------------------*/
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddExpense(AddExpenseViewModel model)
         {
             if (!ModelState.IsValid)

@@ -8,6 +8,8 @@ namespace WalletDiet.ViewModels
         public string Title { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Please select an expense category.")]
+        [RegularExpression("^(Food|Transport|Shopping|Other)$",
+            ErrorMessage = "Invalid expense category.")]
         public string Category { get; set; } = "Other";
 
         [Required(ErrorMessage = "Expense amount is required.")]

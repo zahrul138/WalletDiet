@@ -1244,9 +1244,9 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-    #cancelDeleteExpense:hover {
-        background: rgba(255, 255, 255, 0.13);
-    }
+#cancelDeleteExpense:hover {
+    background: rgba(255, 255, 255, 0.13);
+}
 
 #confirmDeleteExpense {
     color: white;
@@ -1254,6 +1254,108 @@ body {
     border: 1px solid #dc4444;
 }
 
-    #confirmDeleteExpense:hover {
-        background: #b91c1c;
+#confirmDeleteExpense:hover {
+    background: #b91c1c;
+}
+
+/* My Budget Navigation */
+.my-budget-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--glass-ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.my-budget-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+.my-budget-button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--glass-ink);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Daily Allowance Period */
+.daily-period {
+    margin-top: -8px;
+    margin-bottom: 18px;
+    color: var(--glass-ink-soft);
+    font-size: 12px;
+}
+
+
+/* Balance Header Navigation */
+.balance-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.balance-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.balance-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--glass-ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.balance-nav-button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.balance-nav-button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--glass-ink);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .balance-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
+
+    .balance-header-actions {
+        justify-content: flex-start;
+    }
+}
+
+.empty-expenses-message {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 10px;
+    width: 100%;
+}

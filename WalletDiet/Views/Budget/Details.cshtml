@@ -1,0 +1,170 @@
+﻿@model WalletDiet.Models.BudgetSlip
+@using System.Globalization
+
+@{
+    Layout = null;
+    var culture = CultureInfo.GetCultureInfo("id-ID");
+    var budget = Model.Budget;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Budget Review - WalletDiet</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/auth.css" />
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+    <link rel="stylesheet" href="~/css/budget-details.css" />
+</head>
+
+<body data-scene="dark">
+
+    <div class="g-scene"></div>
+
+    <div class="dashboard-wrap">
+        <div class="dashboard-container review-container">
+
+            <!-- Navigation -->
+            <div class="review-nav">
+                <a asp-controller="Budget"
+                   asp-action="MyBudgets"
+                   class="back-link">
+                    <span class="back-arrow">←</span>
+                    Back to My Budgets
+                </a>
+            </div>
+
+            <!-- Header -->
+            <section class="review-glass">
+
+                <div class="review-header">
+                    <div>
+                        <span class="review-eyebrow">WALLET REPORT</span>
+                        <h1>Budget Review</h1>
+                        <p>Your completed budget summary and spending history.</p>
+                    </div>
+
+                    <span class="review-status">
+                        Completed
+                    </span>
+                </div>
+
+                <!-- Budget Period -->
+                <div class="review-period">
+                    <span class="review-label">BUDGET PERIOD</span>
+
+                    <h2>
+                        @budget.StartDate.ToString("dd MMM yyyy", culture)
+                        <span>—</span>
+                        @budget.TargetDate.ToString("dd MMM yyyy", culture)
+                    </h2>
+
+                    <p>
+                        Completed on
+                        @Model.CompletedAt.ToString("dd MMM yyyy, HH:mm", culture)
+                    </p>
+                </div>
+
+                <!-- Balance Summary -->
+                <div class="review-section">
+                    <h3>Balance Summary</h3>
+
+                    <div class="summary-grid">
+
+                        <div class="summary-card">
+                            <span>Initial Balance</span>
+                            <strong>@Model.InitialBalance.ToString("C0", culture)</strong>
+                        </div>
+
+                        <div class="summary-card">
+                            <span>Total Added</span>
+                            <strong class="amount-positive">
+                                +@Model.TotalAdded.ToString("C0", culture)
+                            </strong>
+                        </div>
+
+                        <div class="summary-card">
+                            <span>Total Removed</span>
+                            <strong class="amount-negative">
+                                -@Model.TotalRemoved.ToString("C0", culture)
+                            </strong>
+                        </div>
+
+                        <div class="summary-card">
+                            <span>Total Expenses</span>
+                            <strong class="amount-negative">
+                                -@Model.TotalExpenses.ToString("C0", culture)
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Final Balance -->
+                    <div class="final-balance-card">
+                        <span>Final Balance</span>
+                        <h2>
+                            @Model.FinalBalance.ToString("C0", culture)
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Expense Breakdown -->
+                <div class="review-section">
+                    <h3>Expense Breakdown</h3>
+
+                    @if (Model.Categories.Any())
+                    {
+                        <div class="category-breakdown">
+
+                            @foreach (var category in Model.Categories
+                                                    .OrderByDescending(c => c.TotalAmount))
+                            {
+                                var percentage = Model.TotalExpenses > 0
+                                ? (category.TotalAmount / Model.TotalExpenses) * 100
+                                : 0;
+
+                                <div class="category-row">
+
+                                    <div class="category-info">
+                                        <strong>@category.Category</strong>
+
+                                        <span>
+                                            @category.TotalAmount.ToString("C0", culture)
+                                        </span>
+                                    </div>
+
+                                    <div class="category-progress">
+                                        <div class="category-progress-fill"
+                                             style="width: @percentage.ToString("0.##", CultureInfo.InvariantCulture)%">
+                                        </div>
+                                    </div>
+
+                                    <span class="category-percentage">
+                                        @percentage.ToString("0.#", culture)%
+                                    </span>
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="review-empty">
+                            No expenses recorded for this budget.
+                        </div>
+                    }
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script src="~/js/budget-details.js" asp-append-version="true"></script>
+</body>
+</html>
