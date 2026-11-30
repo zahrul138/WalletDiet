@@ -69,15 +69,43 @@ namespace WalletDiet.Controllers
                 ? (totalExpense / budget.InitialBalance) * 100 
                 : 0;
 
-            var remainingDays = Math.Max(1, (budget.TargetDate.Date - DateTime.Today).Days + 1);
+            var today = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                 DateTime.UtcNow,
+                 "SE Asia Standard Time").Date;
 
-            var dailyAllowance = budget.AllowanceMode == "Custom"
-                ? budget.CustomDailyAllowance ?? 0
-                : totalBalance / remainingDays;
+            var remainingDays = Math.Max(
+                1,
+                (budget.TargetDate.Date - today).Days + 1
+            );
 
             var dailySpent = expenses
-                .Where(e => e.CreatedAt.Date == DateTime.Today) 
+                .Where(e => e.CreatedAt.Date == today)
                 .Sum(e => e.Amount);
+
+            decimal dailyAllowance;
+
+            if (budget.AllowanceMode == "Custom")
+            {
+                var customAllowance = budget.CustomDailyAllowance ?? 0;
+
+                var elapsedDays = Math.Max(
+                    0,
+                    (today - budget.StartDate.Date).Days
+                );
+
+                var previousSpent = expenses
+                    .Where(e => e.CreatedAt.Date >= budget.StartDate.Date &&
+                                e.CreatedAt.Date < today)
+                    .Sum(e => e.Amount);
+
+                var carryForward = (customAllowance * elapsedDays) - previousSpent;
+
+                dailyAllowance = customAllowance + carryForward;
+            }
+            else
+            {
+                dailyAllowance = totalBalance / remainingDays;
+            }
 
             var dailyRemaining = dailyAllowance - dailySpent;
 
@@ -176,7 +204,10 @@ namespace WalletDiet.Controllers
 
             var dailySpent = expenses.Sum(e => e.Amount);
 
-            var remainingDays = Math.Max(1,(budget.TargetDate.Date - date.Date).Days + 1);
+            var remainingDays = Math.Max(
+                1,
+                (budget.TargetDate.Date - date.Date).Days + 1
+            );
 
             var totalExpense = await _context.Expenses
                 .Where(e => e.BudgetId == budget.Id &&
@@ -201,9 +232,31 @@ namespace WalletDiet.Controllers
                 - totalRemoved
                 - totalExpense;
 
-            var dailyAllowance = budget.AllowanceMode == "Custom"
-                ? budget.CustomDailyAllowance ?? 0
-                : totalBalance / remainingDays;
+            decimal dailyAllowance;
+
+            if (budget.AllowanceMode == "Custom")
+            {
+                var customAllowance = budget.CustomDailyAllowance ?? 0;
+
+                var elapsedDays = Math.Max(
+                    0,
+                    (date.Date - budget.StartDate.Date).Days
+                );
+
+                var previousSpent = await _context.Expenses
+                    .Where(e => e.BudgetId == budget.Id &&
+                                e.CreatedAt.Date >= budget.StartDate.Date &&
+                                e.CreatedAt.Date < date.Date)
+                    .SumAsync(e => (decimal?)e.Amount) ?? 0;
+
+                var carryForward = (customAllowance * elapsedDays) - previousSpent;
+
+                dailyAllowance = customAllowance + carryForward;
+            }
+            else
+            {
+                dailyAllowance = totalBalance / remainingDays;
+            }
 
             var dailyRemaining = dailyAllowance - dailySpent;
 
