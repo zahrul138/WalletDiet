@@ -43,3 +43,6 @@ node_modules/
 
 # Publish output
 publish/
+
+# Data Protection Keys
+private/
