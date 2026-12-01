@@ -121,8 +121,39 @@ namespace WalletDiet.Controllers
                                 e.CreatedAt.Date < today)
                     .Sum(e => e.Amount);
 
-                dailyAllowance = (baseDailyAllowance * (elapsedDays + 1))
-                                 - previousSpent;
+                decimal transactionAllowance = 0;
+
+                foreach (var transaction in balanceTransactions)
+                {
+                    var transactionDate = transaction.CreatedAt.Date;
+
+                    if (transactionDate < budget.StartDate.Date ||
+                        transactionDate > today)
+                    {
+                        continue;
+                    }
+
+                    var transactionRemainingDays = Math.Max(
+                        1,
+                        (budget.TargetDate.Date - transactionDate).Days + 1
+                    );
+
+                    var transactionElapsedDays = (today - transactionDate).Days + 1;
+
+                    var transactionAmount =
+                        transaction.Type == BalanceTransactionType.Add
+                            ? transaction.Amount
+                            : -transaction.Amount;
+
+                    transactionAllowance +=
+                        (transactionAmount / transactionRemainingDays)
+                        * transactionElapsedDays;
+                }
+
+                dailyAllowance =
+                    (baseDailyAllowance * (elapsedDays + 1))
+                    + transactionAllowance
+                    - previousSpent;
             }
 
             var dailyRemaining = dailyAllowance - dailySpent;
@@ -136,7 +167,7 @@ namespace WalletDiet.Controllers
                 TargetDate = budget.TargetDate,
                 RemainingDays = remainingDays,
                 BudgetUsage = budgetUsage,
-                DailyAllowance = dailyAllowance,
+                DailyAllowance = dailyRemaining,
                 DailySpent = dailySpent,
                 DailyRemaining = dailyRemaining,
                 Today = today,
@@ -292,8 +323,39 @@ namespace WalletDiet.Controllers
                                 e.CreatedAt.Date < date.Date)
                     .SumAsync(e => (decimal?)e.Amount) ?? 0;
 
-                dailyAllowance = (baseDailyAllowance * (elapsedDays + 1))
-                                 - previousSpent;
+                decimal transactionAllowance = 0;
+
+                foreach (var transaction in balanceTransactions)
+                {
+                    var transactionDate = transaction.CreatedAt.Date;
+
+                    if (transactionDate < budget.StartDate.Date ||
+                        transactionDate > date.Date)
+                    {
+                        continue;
+                    }
+
+                    var transactionRemainingDays = Math.Max(
+                        1,
+                        (budget.TargetDate.Date - transactionDate).Days + 1
+                    );
+
+                    var transactionElapsedDays = (date.Date - transactionDate).Days + 1;
+
+                    var transactionAmount =
+                        transaction.Type == BalanceTransactionType.Add
+                            ? transaction.Amount
+                            : -transaction.Amount;
+
+                    transactionAllowance +=
+                        (transactionAmount / transactionRemainingDays)
+                        * transactionElapsedDays;
+                }
+
+                dailyAllowance =
+                    (baseDailyAllowance * (elapsedDays + 1))
+                    + transactionAllowance
+                    - previousSpent;
             }
 
             var dailyRemaining = dailyAllowance - dailySpent;
@@ -301,7 +363,7 @@ namespace WalletDiet.Controllers
             var viewModel = new DailyDetailsViewModel
             {
                 Date = date,
-                DailyAllowance = dailyAllowance,
+                DailyAllowance = dailyRemaining,
                 DailySpent = dailySpent,
                 DailyRemaining = dailyRemaining,
 
@@ -318,7 +380,7 @@ namespace WalletDiet.Controllers
             return View(viewModel);
         }
 
-        /*-------------------------- Method Add Expense ------------------------------------------*/
+/*-------------------------- Method Add Expense ------------------------------------------*/
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddExpense(AddExpenseViewModel model)
