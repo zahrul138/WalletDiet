@@ -5,7 +5,9 @@
 
     var startDateValue = Model?.StartDate != default
         ? Model.StartDate.ToString("yyyy-MM-dd")
-        : DateTime.Today.ToString("yyyy-MM-dd");
+        : TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+            DateTime.UtcNow,
+            "SE Asia Standard Time").ToString("yyyy-MM-dd");
 
     var targetDateValue = Model?.TargetDate != default
         ? Model.TargetDate.ToString("yyyy-MM-dd")

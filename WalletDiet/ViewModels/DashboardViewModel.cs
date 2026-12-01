@@ -13,6 +13,7 @@
         public decimal BudgetUsage { get; set; }
 
         // Daily Allowance
+        public DateTime Today { get; set; }
         public decimal DailyAllowance { get; set; }
         public decimal DailySpent { get; set; }
         public decimal DailyRemaining { get; set; }

@@ -19,12 +19,21 @@ namespace WalletDiet.Controllers
             _context = context;
         }
 
-/*-------------------------- Method Create Budget ------------------------------------------*/
+        /*-------------------------- Method Create Budget ------------------------------------------*/
         [HttpGet]
         [Authorize]
         public IActionResult Create()
         {
-            return View();
+            var today = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTime.UtcNow,
+                "SE Asia Standard Time").Date;
+
+            var model = new CreateBudgetViewModel
+            {
+                StartDate = today
+            };
+
+            return View(model);
         }
 
         [HttpPost]
@@ -73,7 +82,9 @@ namespace WalletDiet.Controllers
                 return View(model);
             }
 
-            var today = DateTime.Today;
+            var today = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTime.UtcNow,
+                "SE Asia Standard Time").Date;
             string budgetStatus;
 
             if (model.TargetDate.Date < today)

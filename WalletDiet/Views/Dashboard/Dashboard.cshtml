@@ -255,7 +255,7 @@
                         </h2>
 
                         <div class="daily-period">
-                            <span>@DateTime.Today.ToString("MMM dd, yyyy")</span>
+                            <span>@Model.Today.ToString("MMM dd, yyyy")</span>
                         </div>
 
                         <!-- Daily Spending -->
@@ -438,7 +438,7 @@
 
                                         <div class="history-card-header">
                                             <h4 class="history-date">
-                                                @(day.Key == DateTime.Today
+                                                @(day.Key == Model.Today
                                                     ? "Today"
                                                     : day.Key.ToString("MMM dd, yyyy"))
                                     </h4>

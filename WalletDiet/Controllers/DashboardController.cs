@@ -104,7 +104,25 @@ namespace WalletDiet.Controllers
             }
             else
             {
-                dailyAllowance = totalBalance / remainingDays;
+                var totalBudgetDays = Math.Max(
+                    1,
+                    (budget.TargetDate.Date - budget.StartDate.Date).Days + 1
+                );
+
+                var baseDailyAllowance = budget.InitialBalance / totalBudgetDays;
+
+                var elapsedDays = Math.Max(
+                    0,
+                    (today - budget.StartDate.Date).Days
+                );
+
+                var previousSpent = expenses
+                    .Where(e => e.CreatedAt.Date >= budget.StartDate.Date &&
+                                e.CreatedAt.Date < today)
+                    .Sum(e => e.Amount);
+
+                dailyAllowance = (baseDailyAllowance * (elapsedDays + 1))
+                                 - previousSpent;
             }
 
             var dailyRemaining = dailyAllowance - dailySpent;
@@ -121,6 +139,7 @@ namespace WalletDiet.Controllers
                 DailyAllowance = dailyAllowance,
                 DailySpent = dailySpent,
                 DailyRemaining = dailyRemaining,
+                Today = today,
 
                 Expenses = expenses.Select(e => new ExpenseViewModel
                 {
@@ -255,7 +274,26 @@ namespace WalletDiet.Controllers
             }
             else
             {
-                dailyAllowance = totalBalance / remainingDays;
+                var totalBudgetDays = Math.Max(
+                    1,
+                    (budget.TargetDate.Date - budget.StartDate.Date).Days + 1
+                );
+
+                var baseDailyAllowance = budget.InitialBalance / totalBudgetDays;
+
+                var elapsedDays = Math.Max(
+                    0,
+                    (date.Date - budget.StartDate.Date).Days
+                );
+
+                var previousSpent = await _context.Expenses
+                    .Where(e => e.BudgetId == budget.Id &&
+                                e.CreatedAt.Date >= budget.StartDate.Date &&
+                                e.CreatedAt.Date < date.Date)
+                    .SumAsync(e => (decimal?)e.Amount) ?? 0;
+
+                dailyAllowance = (baseDailyAllowance * (elapsedDays + 1))
+                                 - previousSpent;
             }
 
             var dailyRemaining = dailyAllowance - dailySpent;
