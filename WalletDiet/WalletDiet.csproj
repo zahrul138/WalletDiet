@@ -9,6 +9,7 @@
     <RootNamespace>WalletDiet</RootNamespace>
   </PropertyGroup>
 
+
   <ItemGroup>
     <Content Include="App_Data\Avatars\19babb5f-69db-4b67-bb8c-23183a95484f.jpg" />
     <Content Include="App_Data\Avatars\35b2274c-65d4-4e30-88b7-79431de23ee7.jpg" />

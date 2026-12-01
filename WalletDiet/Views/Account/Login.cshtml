@@ -19,9 +19,11 @@
     <meta name="theme-color" content="#0f172a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="stylesheet" href="~/css/loading-screen.css" asp-append-version="true" />
 </head>
 
 <body>
+    @await Html.PartialAsync("_LoadingScreen")
 
     <div class="gl position-relative overflow-hidden d-flex align-items-center justify-content-center">
 
@@ -112,6 +114,7 @@
             });
         }
     </script>
+    <script src="~/js/loading-screen.js" asp-append-version="true"></script>
 
 </body>
 
